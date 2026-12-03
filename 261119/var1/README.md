@@ -1,38 +1,18 @@
-# Общие требования:
+## Getting Started
 
-1. Игра для двух игроков на одном компьютере (по очереди вводят ход с клавиатуры).
-2. Поле 3×3, клетки нумеруются 1–3.
-3. Игрок 1 играет за Х, игрок 2 — за О.
-4. После каждого хода выводится текущее состояние поля.
-5. Проверяется:
-   - победа (3 в ряд по горизонтали, вертикали, диагонали);
-   - ничья (поле заполнено, победителя нет).
-6. Некорректный ввод (не число, число вне 1–3, занятая клетка) не должен ломать игру — нужно попросить ввести ход заново.
-7. В конце выводится результат: кто победил или «Ничья!».
+Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
 
-## Вариант 1. Только методы (процедурный стиль)
+## Folder Structure
 
-**Что нужно сделать:**
+The workspace contains two folders by default, where:
 
-- Создать один класс
-- Разбить логику на методы, например: вывод поля, ввод и проверка хода, проверка победы и так далее
+- `src`: the folder to maintain sources
+- `lib`: the folder to maintain dependencies
 
-```
-          ##          ##          
-          ##          ##          
-          ##          ##          
-          ##          ##          
-          ##          ##          
-##################################
-          ##          ##          
-          ##          ##          
-          ##          ##          
-          ##          ##          
-          ##          ##          
-##################################
-          ##          ##          
-          ##          ##          
-          ##          ##          
-          ##          ##          
-          ##          ##          
-```
+Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+
+> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+
+## Dependency Management
+
+The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).

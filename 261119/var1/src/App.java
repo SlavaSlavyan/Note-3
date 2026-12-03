@@ -1,144 +1,97 @@
-import java.io.IOException;
 import java.util.Scanner;
 
+public class TicTacToeProcedural {
 
-public class App {
-    private static int player = 1;
-    private static final int[] cells = {0,0,0,0,0,0,0,0,0};
-    public static void main(String[] args) throws Exception {
-        try (Scanner scanner = new Scanner(System.in)) {
-            while (true) { 
-                makeMove(input(scanner));
-                int _winStatus = checkWin();
-                if (_winStatus != 0) {
-                    printWin(scanner, _winStatus);
-                    break;
-                }
-                switchPlayer();
-            }
-        } catch (Exception e) {
-            System.err.println(e.toString());
-        }
-    }
+    static char[][] board = new char[3][3];
+    static Scanner scanner = new Scanner(System.in);
+    static char currentPlayer = 'X';
 
-    private static int input(Scanner scanner) {
-        int userInput;
-
-        while (true) { 
-            printCells();
-            try {
-                userInput = Integer.parseInt(scanner.nextLine()) - 1;          
-            } catch (NumberFormatException | NullPointerException e) {
-                errorPrint(scanner, "Invalid input!");
-                continue;
-            }
-
-            if (userInput < 0 || userInput > 8) {
-                errorPrint(scanner, "No such cell!");
-                continue;
-            }
-
-            if (cells[userInput] != 0) {
-                errorPrint(scanner, "Cell is already taken!");
-                continue;
-            }
-
-            return userInput;
-        }
-    }
-
-    private static void clearConsole() {
-        try {
-            String operatingSystem = System.getProperty("os.name");
-            
-            if (operatingSystem.contains("Windows")) {
-                new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
-            } else {
-                new ProcessBuilder("/bin/bash", "-c", "clear").inheritIO().start().waitFor();
-            }
-        } catch (IOException | InterruptedException e) {
-            System.err.println(e.toString());
-        }
-    }
-
-    private static void errorPrint(Scanner scanner, String message) {
-        clearConsole();
-        System.out.println(message);
-        scanner.nextLine();
-    }
-
-    private static void makeMove(int cell) {
-        cells[cell] = player;
-    }
-
-    private static void switchPlayer() {
-        if (player == 1) {
-            player = 2;
-            return;
-        }
-        player = 1;
-    }
-
-    private static int checkWin() {
-        for (int p = 1; p < 3; p++) {
-            for (int i = 0; i < 3; i++) {
-                if (cells[i] == p && cells[i+3] == p && cells[i+6] == p) {
-                    return p;
-                }
-                if (cells[3*i] == p && cells[3*i+1] == p && cells[3*i+2] == p) {
-                    return p;
-                }
-            }
-            if (cells[0] == p && cells[4] == p && cells[8] == p) {
-                return p;
-            }
-            if (cells[2] == p && cells[4] == p && cells[6] == p) {
-                return p;
-            }
-        }
-
-        boolean isFull = true;
-
-        for (int i : cells) {
-            if (i == 0) {
-                isFull = false;
+    public static void main(String[] args) {
+        initBoard();
+        while (true) {
+            printBoard();
+            makeMove();
+            if (checkWin()) {
+                printBoard();
+                System.out.println("Победил игрок " + currentPlayer + "!");
                 break;
             }
+            if (isDraw()) {
+                printBoard();
+                System.out.println("Ничья!");
+                break;
+            }
+            switchPlayer();
         }
-
-        if (isFull) {
-            return -1;
-        }
-
-        return 0;
     }
 
-    private static void printCells() {
-        clearConsole();
-        for (int i = 0; i < 9; i++) {
-            switch (cells[i]) {
-                case 0 -> System.out.print(". ");
-                case 1 -> System.out.print("X ");
-                case 2 -> System.out.print("0 ");
-            }
-            if ((i + 1) % 3 == 0) {
-                System.out.print("\n");
-            }
-        }
-
-        System.out.print("\n>> ");
+    static void initBoard() {
+        for (int i = 0; i < 3; i++)
+            for (int j = 0; j < 3; j++)
+                board[i][j] = ' ';
     }
 
-    private static void printWin(Scanner scanner, int winStatus) {
-        clearConsole();
-        if (winStatus == -1) {
-            System.out.println("Draw.");
+    static void printBoard() {
+        System.out.println("  1 2 3");
+        for (int i = 0; i < 3; i++) {
+            System.out.print((i + 1) + " ");
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j]);
+                if (j < 2) System.out.print("|");
+            }
+            System.out.println();
+            if (i < 2) System.out.println("  -----");
         }
-        else {
-            System.out.println("Player " + player + " winner!");
-        }
+    }
 
-        System.out.println("\nPress ENTER to exit...");
-        scanner.nextLine();
+    static void makeMove() {
+        while (true) {
+            System.out.print("Игрок " + currentPlayer + ", введите ход (строка и столбец 1-3): ");
+            String line = scanner.nextLine().trim();
+            String[] parts = line.split("\\s+");
+            if (parts.length != 2) {
+                System.out.println("Ошибка: введите два числа от 1 до 3.");
+                continue;
+            }
+            int row, col;
+            try {
+                row = Integer.parseInt(parts[0]) - 1;
+                col = Integer.parseInt(parts[1]) - 1;
+            } catch (NumberFormatException e) {
+                System.out.println("Ошибка: введите числа.");
+                continue;
+            }
+            if (row < 0 || row > 2 || col < 0 || col > 2) {
+                System.out.println("Ошибка: координаты вне диапазона 1-3.");
+                continue;
+            }
+            if (board[row][col] != ' ') {
+                System.out.println("Ошибка: клетка занята.");
+                continue;
+            }
+            board[row][col] = currentPlayer;
+            return;
+        }
+    }
+
+    static boolean checkWin() {
+        for (int i = 0; i < 3; i++) {
+            if (board[i][0] != ' ' && board[i][0] == board[i][1] && board[i][1] == board[i][2]) return true;
+            if (board[0][i] != ' ' && board[0][i] == board[1][i] && board[1][i] == board[2][i]) return true;
+        }
+        if (board[0][0] != ' ' && board[0][0] == board[1][1] && board[1][1] == board[2][2]) return true;
+        if (board[0][2] != ' ' && board[0][2] == board[1][1] && board[1][1] == board[2][0]) return true;
+        return false;
+    }
+
+    static boolean isDraw() {
+        for (int i = 0; i < 3; i++)
+            for (int j = 0; j < 3; j++)
+                if (board[i][j] == ' ') return false;
+        return true;
+    }
+
+    static void switchPlayer() {
+        currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
     }
 }
