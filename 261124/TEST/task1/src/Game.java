@@ -1,91 +1,75 @@
-import java.util.HashSet;
+import java.util.NoSuchElementException;
 import java.util.Random;
-import java.util.Set;
+import java.util.Scanner;
 
+/** Логика игры «Угадай число 2.0». */
 public class Game {
-    private static final Random random = new Random();
-    private static final String CHOSEN_STRING = createChosenString();
-    private static String userString = "****";
-    private static final Set<Character> guessedSymbols = new HashSet<>();
+    private final Scanner scanner;
+    private final GuessValidator validator = new GuessValidator();
+    private final Random random = new Random();
 
-    private static String createChosenString() {
-        int[] numbers = {-1, -1, -1, -1};
-        
-        for (int i = 0; i < 4; i++) {
-            numbers[i] = randomWithoutExcluded(0, 10, numbers);
-        }
-
-        String str = "";
-
-        for (int num : numbers) {
-            str += String.valueOf(num);
-        }
-
-        return str;
+    public Game(Scanner scanner) {
+        this.scanner = scanner;
     }
 
-    private static int randomWithoutExcluded(int min, int max, int[] excluded) {
-        Set<Integer> set = new HashSet<>();
-
-        for (int num : excluded) {
-            set.add(num);
-        }
-
-        return randomWithoutExcluded(min, max, set);
-    }
-
-    private static int randomWithoutExcluded(int min, int max, Set<Integer> excluded) {
-        int number;
-
+    public void run() {
+        System.out.println("Я загадал 4-значное число с неповторяющимися цифрами. Попробуй угадать!");
+        System.out.println("(для выхода введите 'выход')");
         do {
-            number = random.nextInt(min, max);
-        } while (excluded.contains(number));
-
-        return number;
+            playRound();
+        } while (askAgain());
+        System.out.println("Спасибо за игру!");
     }
 
-    public static void takeGuess() {
-        String _userInput = input();
-
-        
+    private void playRound() {
+        SecretNumber secret = new SecretNumber(random);
+        int attempts = 0;
+        while (true) {
+            String input = readLine("Ваша догадка: ");
+            if (input == null || input.trim().equalsIgnoreCase("выход")) {
+                System.out.println("Загаданное число было: " + secret);
+                return;
+            }
+            String error = validator.validate(input);
+            if (error != null) {
+                System.out.println("Ошибка: " + error);
+                continue;
+            }
+            attempts++;
+            GuessResult result = secret.check(input.trim());
+            System.out.println(result);
+            if (result.isWin()) {
+                System.out.println("Поздравляю! Вы угадали число " + secret + ". Попыток: " + attempts);
+                return;
+            }
+        }
     }
 
-    private static String input() {
-
-        while (true) { 
-            UI.clearConsole();
-            System.out.print("Numbers >> " + userString + "> ");
-
-            String _userInput = UI.input();
-            UI.clearConsole();
-
-            if (_userInput.isBlank() || _userInput.isEmpty()) {
-                System.out.println("Input cannot be empty!");
-                UI.input();
-                continue;
+    private boolean askAgain() {
+        while (true) {
+            String answer = readLine("Сыграть ещё раз? (да/нет): ");
+            if (answer == null) {
+                return false;
             }
-            if (_userInput.length() != 4) {
-                System.out.println("Length of input needs to be 4!");
-                UI.input();
-                continue;
+            answer = answer.trim().toLowerCase();
+            if (answer.equals("да") || answer.equals("д") || answer.equals("yes") || answer.equals("y")) {
+                return true;
             }
+            if (answer.equals("нет") || answer.equals("н") || answer.equals("no") || answer.equals("n")) {
+                return false;
+            }
+            System.out.println("Введите «да» или «нет».");
+        }
+    }
 
-            boolean isDigits = true;
-            
-            for (int i = 0; i < 4; i++) {
-                if (!Character.isDigit(_userInput.charAt(i))) {
-                    isDigits = false;
-                    break;
-                }
-            }
-            
-            if (!isDigits) {
-                System.out.println("Input needs to be only digits!");
-                UI.input();
-                continue;
-            }
-
-            return _userInput;
+    /** Возвращает null, если ввод закончился (Ctrl+D / конец потока). */
+    private String readLine(String prompt) {
+        System.out.print(prompt);
+        try {
+            return scanner.nextLine();
+        } catch (NoSuchElementException | IllegalStateException e) {
+            System.out.println();
+            return null;
         }
     }
 }
