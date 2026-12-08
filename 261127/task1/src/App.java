@@ -1,10 +1,10 @@
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class App {
     public static void main(String[] args) {
         // размер 400x300, заголовок с фамилией
-        JFrame frame = new JFrame("Задание 1 и Фамилия");
+        JFrame frame = new JFrame("Задание 1 Моско");
         frame.setSize(400, 300);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());

@@ -7,7 +7,7 @@ public class App {
     private static final int SURNAME_LEN = 7; // ширина
 
     public static void main(String[] args) {
-        JFrame frame = new JFrame("Задание 3 и Фамилия");
+        JFrame frame = new JFrame("Задание 3 Моско");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // цвет всего окна голубой

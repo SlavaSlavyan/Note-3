@@ -1,5 +1,5 @@
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class App {
     // количество букв в имени + фамилии (замените на свои значения)
@@ -8,7 +8,7 @@ public class App {
     private static final int MAX_CHARS = NAME_LEN + SURNAME_LEN;
 
     public static void main(String[] args) {
-        JFrame frame = new JFrame("Задание 2 и Фамилия");
+        JFrame frame = new JFrame("Задание 2 Моско");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new GridBagLayout()); // центрирование компонентов
 
