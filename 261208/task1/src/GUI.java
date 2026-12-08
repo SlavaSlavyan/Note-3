@@ -15,6 +15,27 @@ public class GUI extends JFrame {
         };
     }
 
+    private String getStatusLabelText(Player player, WinStatus winStatus) {
+
+        switch (winStatus) {
+            case WinStatus.NONE -> {
+                String result;
+
+                switch (player) {
+                    case Player.O -> result ="Ход: 0";
+                    case Player.X -> result ="Ход: X";
+                    default -> throw new AssertionError();
+                }
+
+                return result;
+            }
+            case WinStatus.DRAW -> { return "DRAW"; }
+            case WinStatus.O -> { return "Player 0 win!"; }
+            case WinStatus.X -> { return "Player X win!"; }
+            default -> throw new AssertionError();
+        }
+    }
+
     private JLabel getStatusLabel() {
         Player player = Game.getPlayer();
         String text;
@@ -88,28 +109,19 @@ public class GUI extends JFrame {
 
         if (Game.makeMove(pos)) {
             btn.setText(getCellLabelText(Board.getCell(pos)));
-            
+            statusLabel.setText(getStatusLabelText(Game.getPlayer(), Game.getWinStatus()));
         }
-
-        /* 
-        if (!gameActive || !btn.getText().isEmpty()) {
-            return;
-        }
-        btn.setText(isXTurn ? "X" : "O");
-        isXTurn = !isXTurn;
-        statusLabel.setText("Ход: " + (isXTurn ? "X" : "O"));
-        */
     }
 
     private void resetGame() {
+        Game.reloadGame();
+
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 buttons[row][col].setText("");
             }
         }
-        isXTurn = true;
-        gameActive = true;
-        statusLabel.setText("Ход: X");
+        statusLabel.setText(getStatusLabelText(Game.getPlayer(), Game.getWinStatus()));
     }
 
     /* 

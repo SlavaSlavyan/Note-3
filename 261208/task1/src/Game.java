@@ -36,6 +36,10 @@ public class Game {
         return player;
     }
 
+    public static WinStatus getWinStatus() {
+        return winStatus;
+    }
+
     private static void nextPlayer() {
         if (player == Player.O) {
             player = Player.X;
