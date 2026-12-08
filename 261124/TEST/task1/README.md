@@ -1,13 +1,18 @@
-# Задача 1: Угадай число 2.0
+## Getting Started
 
-Компьютер рандомно загадывает 4-значное число с неповторяющимися цифрами. Игрок угадывает. После каждой попытки — сколько угадал (цифра на своём месте) и сколько почти угадал (цифра есть, но не на своём месте).
+Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
 
-### Пример:
+## Folder Structure
 
-Загадано: `1234` (не выводить, чтобы игрок не знал, пока не угадает)
+The workspace contains two folders by default, where:
 
-Догадка: `1325`
+- `src`: the folder to maintain sources
+- `lib`: the folder to maintain dependencies
 
-Угадал: `1***`
+Meanwhile, the compiled output files will be generated in the `bin` folder by default.
 
-Числа есть, но не на своем месте: `3, 2`.
+> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+
+## Dependency Management
+
+The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).

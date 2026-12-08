@@ -1,3 +1,18 @@
-# Задача 2: Камень-ножницы-бумага
+## Getting Started
 
-Сделать игру "Камень-ножницы-бумага" с меню (играть, счет и выход). Игрок выбирает камень, ножницы или бумагу. Компьютер — случайно. Определить победителя раунда. Игра идёт до 3 побед игрока или компьютера. В конце — вывести итог счета и кто победил, а также записать счет в текстовый документ (`*.txt`). При запросе в меню счет, должно выходить итог всех сыгранных игр. Если игр ещё не было (документ пуст), должно выводится что счет пуст.
+Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+
+## Folder Structure
+
+The workspace contains two folders by default, where:
+
+- `src`: the folder to maintain sources
+- `lib`: the folder to maintain dependencies
+
+Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+
+> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+
+## Dependency Management
+
+The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
